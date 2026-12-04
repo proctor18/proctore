@@ -483,3 +483,6 @@ a { color: inherit; text-decoration: none; }
 /* Arrow-free calls to action */
 .contact-form-bottom button { justify-content:center; min-width:182px; gap:0; }
 .hero-scroll { letter-spacing:.07em; }
+
+.project-row--text-only { grid-template-columns: minmax(0, 1fr); }
+.project-row--text-only .project-description { max-width: 42rem; }

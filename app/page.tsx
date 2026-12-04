@@ -22,6 +22,22 @@ const links = {
 const projects: Project[] = [
   {
     number: "01",
+    title: "Rozie’s Garden",
+    category: "Client work / E-commerce",
+    description: "A live storefront for a small business, with a product catalog, Stripe checkout, and shipping and local pickup.",
+    details: ["Next.js", "TypeScript", "Stripe", "Vercel"],
+    links: [{ label: "Visit the shop", href: "https://roziesgarden.ca/products" }]
+  },
+  {
+    number: "02",
+    title: "Jupiter",
+    category: "Personal project / AI application",
+    description: "An AI assistant with chat history, file management, and background processing for longer tasks.",
+    details: ["Next.js", "TypeScript", "Supabase"],
+    links: [{ label: "Visit Jupiter", href: "https://runjupiter.vercel.app" }]
+  },
+  {
+    number: "03",
     title: "Climate Data Visualization",
     category: "Capstone / Web application",
     description: "An interactive way to explore climate data, from temperature trends to emissions and renewable energy.",
@@ -38,7 +54,7 @@ const projects: Project[] = [
     }
   },
   {
-    number: "02",
+    number: "04",
     title: "Tutor Scheduling System",
     category: "Mobile application / Scheduling",
     description: "A mobile-first scheduling experience for organizing tutor availability and managing student sessions.",
@@ -52,7 +68,7 @@ const projects: Project[] = [
     }
   },
   {
-    number: "03",
+    number: "05",
     title: "Textbook Marketplace",
     category: "Web application / Marketplace",
     description: "A campus marketplace with searchable textbook listings, account access, and a connected database.",
@@ -69,7 +85,7 @@ const projects: Project[] = [
     }
   },
   {
-    number: "04",
+    number: "06",
     title: "Edmonton Pet License Tracker",
     category: "Desktop application / Open data",
     description: "A Java desktop tool for exploring and understanding Edmonton pet licensing data.",
@@ -124,7 +140,7 @@ export default function Home() {
         <div className="about-grid">
           <div className="section-label">ABOUT</div>
           <div className="about-copy">
-            <p id="about-title" className="about-editorial">I&apos;M ETHAN, A SOFTWARE DEVELOPER BASED IN EDMONTON WITH A BSC IN COMPUTER SCIENCE. I LIKE BUILDING WEBSITES AND APPS THAT LOOK GOOD, WORK WELL, AND MAKE LIFE A LITTLE EASIER. I ALSO RUN <a href={links.astra} target="_blank" rel="noreferrer">ASTRA SOFTWARE</a>, WHERE I BUILD CUSTOM WEBSITES FOR SMALL BUSINESSES.</p>
+            <p id="about-title" className="about-editorial">I&apos;M ETHAN, AN INDEPENDENT SOFTWARE DEVELOPER BASED IN EDMONTON. I RUN <a href={links.astra} target="_blank" rel="noreferrer">ASTRA SOFTWARE</a>, WHERE I BUILD AND MAINTAIN WEBSITES AND ONLINE SHOPS FOR SMALL BUSINESSES.</p>
           </div>
         </div>
       </section>
@@ -180,10 +196,11 @@ export default function Home() {
 
 function ProjectRow({ project }: { project: Project }) {
   return (
-    <article className="project-row">
+    <article className={`project-row${project.image ? "" : " project-row--text-only"}`}>
       <div className="project-info">
         <div className="project-count">{project.number} </div>
         <div className="project-text">
+          <p className="project-category">{project.category}</p>
           <h3>{project.title}</h3>
           <p className="project-description">{project.description}</p>
           <div className="project-details">{project.details.join(" / ")}</div>
@@ -194,13 +211,13 @@ function ProjectRow({ project }: { project: Project }) {
           </div>
         </div>
       </div>
-      <div className="project-visual">
-        {project.image ? (
+      {project.image && (
+        <div className="project-visual">
           <div className="project-image-wrap">
             <img src={project.image.src} alt={project.image.alt} className="project-image" loading="lazy" />
           </div>
-        ) : null}
-      </div>
+        </div>
+      )}
     </article>
   );
 }
