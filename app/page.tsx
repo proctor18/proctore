@@ -16,7 +16,7 @@ const links = {
   email: "mailto:ethan@proctore.com",
   github: "https://github.com/proctor18",
   linkedin: "https://www.linkedin.com/in/ethan-proctor-024ab4251/",
-  astra: "https://astrasoftware.ca/"
+  astra: "https://astrasoftware.io/"
 };
 
 const projects: Project[] = [
