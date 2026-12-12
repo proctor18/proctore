@@ -9,7 +9,7 @@ type Project = {
   description: string;
   details: string[];
   links: { label: string; href: string }[];
-  image?: { src: string; alt: string; width: number; height: number };
+  image: { src: string; alt: string; width: number; height: number };
 };
 
 const links = {
@@ -26,7 +26,13 @@ const projects: Project[] = [
     category: "Client work / E-commerce",
     description: "A live storefront for a small business, with a product catalog, Stripe checkout, and shipping and local pickup.",
     details: ["Next.js", "TypeScript", "Stripe", "Vercel"],
-    links: [{ label: "Visit the shop", href: "https://roziesgarden.ca/products" }]
+    links: [{ label: "Visit the shop", href: "https://roziesgarden.ca/products" }],
+    image: {
+      src: "/projects/rozies-garden/storefront.webp",
+      alt: "Rozie’s Garden homepage with its floral hero and shop link",
+      width: 1440,
+      height: 900
+    }
   },
   {
     number: "02",
@@ -34,7 +40,13 @@ const projects: Project[] = [
     category: "Personal project / AI application",
     description: "An AI assistant with chat history, file management, and background processing for longer tasks.",
     details: ["Next.js", "TypeScript", "Supabase"],
-    links: [{ label: "Visit Jupiter", href: "https://runjupiter.vercel.app" }]
+    links: [{ label: "Visit Jupiter", href: "https://runjupiter.com/" }],
+    image: {
+      src: "/projects/jupiter/preview.webp",
+      alt: "Jupiter’s public homepage introducing the AI assistant",
+      width: 1440,
+      height: 900
+    }
   },
   {
     number: "03",
@@ -196,7 +208,7 @@ export default function Home() {
 
 function ProjectRow({ project }: { project: Project }) {
   return (
-    <article className={`project-row${project.image ? "" : " project-row--text-only"}`}>
+    <article className="project-row">
       <div className="project-info">
         <div className="project-count">{project.number} </div>
         <div className="project-text">
@@ -211,13 +223,19 @@ function ProjectRow({ project }: { project: Project }) {
           </div>
         </div>
       </div>
-      {project.image && (
-        <div className="project-visual">
-          <div className="project-image-wrap">
-            <img src={project.image.src} alt={project.image.alt} className="project-image" loading="lazy" />
-          </div>
+      <div className="project-visual">
+        <div className="project-image-wrap">
+          <img
+            src={project.image.src}
+            alt={project.image.alt}
+            width={project.image.width}
+            height={project.image.height}
+            className="project-image"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
-      )}
+      </div>
     </article>
   );
 }
